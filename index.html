@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine for DOHOTARU RAZVAN 🍷💖</title>
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background: linear-gradient(135deg,#ff9ecf,#ffd6f6,#fff0f5);
+  overflow-x:hidden;
+}
+#card{
+  max-width:700px;
+  margin:50px auto;
+  padding:30px;
+  background:white;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,0,150,0.3);
+}
+h1{
+  color:#b22222;
+}
+button, .answerBtn{
+  margin:5px;
+  padding:10px 15px;
+  border:none;
+  border-radius:20px;
+  background:#b22222;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover, .answerBtn:hover{
+  transform:scale(1.1);
+  background:#ff4f4f;
+}
+.heart, .wine{
+  position:absolute;
+  font-size:20px;
+  animation:float linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+.confetti{
+  position:absolute;
+  font-size:15px;
+  animation:fallConfetti linear infinite;
+}
+@keyframes fallConfetti{
+  from{transform:translateY(-50px) rotate(0deg);}
+  to{transform:translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<div id="card">
+  <h1>🍷 To DOHOTARU RAZVAN 🍷</h1>
+  <p>Answer the questions and see how compatible we are 💖</p>
+  
+  <div id="questionBox"></div>
+  
+  <button onclick="finishQuiz()">Finish Quiz 🍷</button>
+  
+  <div id="result" style="display:none; margin-top:15px; font-size:18px; color:#b22222;"></div>
+</div>
+
+<script>
+// floating hearts & wine
+for(let i=0;i<50;i++){
+  let emoji=document.createElement("div");
+  emoji.className=Math.random()>0.5?"heart":"wine";
+  emoji.innerText=["💖","💕","🍷","💌"][Math.floor(Math.random()*4)];
+  emoji.style.left=Math.random()*100+"vw";
+  emoji.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(emoji);
+}
+
+// confetti
+for(let i=0;i<50;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.innerText=["✨","🌸","🍷","💌"][Math.floor(Math.random()*4)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDuration=(2+Math.random()*4)+"s";
+  document.body.appendChild(c);
+}
+
+// 20 example questions (replace with 100 if needed)
+const questionsList=[
+"Do you enjoy wine evenings? 🍷",
+"Do you like romantic walks?",
+"Do you prefer cozy nights in?",
+"Do you like chocolate desserts? 🍫",
+"Do you enjoy reading books together?",
+"Do you like watching sunsets?",
+"Do you enjoy music together? 🎵",
+"Do you like sharing secrets?",
+"Do you like cute surprises? 🎁",
+"Do you like handwritten notes?",
+"Do you enjoy stargazing?",
+"Do you like trying new wines? 🍷",
+"Do you like dancing together?",
+"Do you like cooking together?",
+"Do you enjoy deep conversations?",
+"Do you like taking weekend trips?",
+"Do you enjoy watching romcoms?",
+"Do you like sending little messages?",
+"Do you enjoy cozy blankets? 🛋️",
+"Do you like flowers? 🌸"
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showQuestion(index){
+  const box = document.getElementById("questionBox");
+  box.innerHTML = "";
+  if(index >= questionsList.length){
+    box.innerHTML = "<p>You've answered all questions! Click 'Finish Quiz' 🍷</p>";
+    return;
+  }
+  let q = document.createElement("div");
+  q.innerHTML = `<p>${questionsList[index]}</p>`;
+  
+  const options = ["Yes","Maybe","No","Absolutely"];
+  options.forEach(o=>{
+    let b = document.createElement("button");
+    b.className="answerBtn";
+    b.innerText=o;
+    b.onclick=()=>{
+      if(o==="Yes" || o==="Absolutely") score += 2;
+      else if(o==="Maybe") score +=1;
+      // move to next question
+      currentQuestion++;
+      showQuestion(currentQuestion);
+    }
+    q.appendChild(b);
+  });
+  box.appendChild(q);
+}
+
+showQuestion(currentQuestion);
+
+function finishQuiz(){
+  const r = document.getElementById("result");
+  let percent = Math.round(score / (questionsList.length*2) * 100);
+  r.style.display="block";
+  r.innerHTML = `Compatibility Score: ${percent}% 💖<br>`;
+  if(percent>80){
+    r.innerHTML += "Wow! We are super compatible! 🍷💕";
+  } else if(percent>50){
+    r.innerHTML += "Pretty compatible! Maybe a cozy wine evening? 🍷";
+  } else{
+    r.innerHTML += "Hmm… we still have things to discover 😉";
+  }
+}
+
+// scroll effect
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".heart, .wine, .confetti").forEach(e=>{
+    e.style.left=parseFloat(e.style.left)+Math.random()*2-1+"vw";
+  });
+});
+</script>
+
+</body>
+</html>
+
